@@ -25,3 +25,16 @@ One event per browser, up to 12 positions and 30 people. The subset count grows 
 ### Credits
 
 OpenAI Codex generated the project idea, implementation, tests, documentation and submission materials in response to a request to build a hackathon entry. The app uses native browser APIs, original SVG and fictional sample data. Playwright was used for browser checks and screenshots. FFmpeg and Pillow were used for demo production.
+
+### Does moving people matter?
+
+Run `node benchmark.cjs` to enumerate every single absence and pair of absences among the eight fictional volunteers, including reserves. The baseline fills vacancies using the best available combination of reserves while keeping everyone else fixed. Both methods use the same eligibility information.
+
+| Absences | Scenarios | All shifts filled with direct replacements | All shifts filled with ShiftRelay |
+|---|---:|---:|---:|
+| One | 8 | 4 | 6 |
+| Two | 28 | 4 | 8 |
+
+In 9 of 28 two-person cases, allowing reassignment covered one additional shift. In four of those nine cases that was enough to recover all six positions. These are demonstrations on a deliberately constructed example, not estimates for real events.
+
+[Watch the captioned walkthrough](https://jyotirjoshi.github.io/shiftrelay/demo.mp4)
